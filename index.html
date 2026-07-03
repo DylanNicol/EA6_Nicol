@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedReserve Pro | Premium Medical Appointments</title>
+    <style>
+        :root {
+            /* Refined Premium Palette */
+            --primary: #0d9488;
+            --primary-hover: #0f766e;
+            --primary-light: #f0fdfa;
+            --primary-ring: rgba(13, 148, 136, 0.2);
+            --bg: #f8fafc; 
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --error: #ef4444;
+            --success: #10b981;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrapper {
+            background: var(--card-bg);
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 540px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Header UI Design */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+            border-radius: 20px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header h2 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Grid Form Layout */
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .wrapper {
+                padding: 32px 24px;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        /* Interactive Inputs */
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: var(--border-hover);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px var(--primary-ring);
+        }
+
+        /* Styled error label alerts */
+        .error-msg {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            font-weight: 500;
+            align-items: center;
+        }
+
+        .error-msg::before {
+            content: "•";
+            margin-right: 6px;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* Modern Premium Button */
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+        }
+
+        /* Status Toast Message */
+        #statusMessage {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .status-success {
+            background-color: #ecfdf5;
+            color: var(--success);
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-error {
+            background-color: #fef2f2;
+            color: var(--error);
+            border: 1px solid #fecaca;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="header">
+        <div class="header-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </div>
+        <h2>Medical Appointment</h2>
+        <p>Please provide correct info to guarantee your clinic slot.</p>
+    </div>
+    
+    <form id="appointmentForm">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">Patient Full Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe">
+                <div class="error-msg" id="nameError">Name is required.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" placeholder="24">
+                <div class="error-msg" id="ageError">Invalid age.</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="doctor">Required Specialty / Department</label>
+            <select id="doctor" name="doctor">
+                <option value="">-- Choose Department --</option>
+                <option value="Cardiology">Cardiology (Heart)</option>
+                <option value="Pediatrics">Pediatrics (Child Health)</option>
+                <option value="Dermatology">Dermatology (Skin)</option>
+                <option value="General Medicine">General Medicine (Check-up)</option>
+                <option value="Orthopedics">Orthopedics (Bones/Joints)</option>
+            </select>
+            <div class="error-msg" id="doctorError">Please select a medical specialty.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date">
+            <div class="error-msg" id="dateError">Appointments cannot be booked on weekends.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="symptoms">Briefly Describe Symptoms</label>
+            <textarea id="symptoms" name="symptoms" rows="3" placeholder="Describe how you're feeling (e.g. fever, joint ache)..."></textarea>
+            <div class="error-msg" id="symptomsError">Please write down your symptoms.</div>
+        </div>
+
+        <button type="submit" id="submitBtn">Confirm Booking Slot</button>
+    </form>
+
+    <div id="statusMessage"></div>
+</div>
+
+<script>
+    // EXACT SAME JAVASCRIPT AS PROVIDED
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8-1dYvhCVZkKgsVsvP8hjibit4VSHk8EvO-Ii6wcyO5w-x8CqPGxoZ0PEnL7KgXlP5A/exec";
+
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // DOM Access Methods
+        const nameInput = document.getElementById('name');
+        const ageInput = document.querySelector('#age');
+        const doctorInput = document.getElementById('doctor');
+        const dateInput = document.querySelector('input[type="date"]');
+        const symptomsInput = document.getElementById('symptoms');
+        const statusMessage = document.getElementById('statusMessage');
+
+        // Clear layout states
+        document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+        statusMessage.style.display = 'none';
+
+        let isValid = true;
+
+        // Validations Control Flow
+        if (nameInput.value.trim() === "") {
+            document.getElementById('nameError').style.display = 'flex';
+            isValid = false;
+        }
+
+        const age = parseInt(ageInput.value);
+        if (isNaN(age) || age <= 0 || age > 120) {
+            document.getElementById('ageError').style.display = 'flex';
+            isValid = false;
+        }
+
+        if (doctorInput.value === "") {
+            document.getElementById('doctorError').style.display = 'flex';
+            isValid = false;
+        }
+
+        if (dateInput.value === "") {
+            const dateError = document.getElementById('dateError');
+            dateError.innerText = "Please select an appointment date.";
+            dateError.style.display = 'flex';
+            isValid = false;
+        } else {
+            const chosenDate = new Date(dateInput.value);
+            const day = chosenDate.getUTCDay(); // 0 = Sunday, 6 = Saturday
+            
+            if (day === 0 || day === 6) {
+                const dateError = document.getElementById('dateError');
+                dateError.innerText = "We are closed on weekends. Please pick a weekday.";
+                dateError.style.display = 'flex';
+                isValid = false;
+            }
+        }
+
+        if (symptomsInput.value.trim() === "") {
+            document.getElementById('symptomsError').style.display = 'flex';
+            isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // UI Feedback: submission state active
+        statusMessage.innerText = "Processing booking request...";
+        statusMessage.className = "status-success";
+        statusMessage.style.display = "block";
+
+        const formData = new FormData();
+        formData.append('name', nameInput.value);
+        formData.append('age', ageInput.value);
+        formData.append('doctor', doctorInput.value); 
+        formData.append('date', dateInput.value);
+        formData.append('symptoms', symptomsInput.value);
+
+        fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+            if(data === "Success") {
+                statusMessage.innerText = "Appointment successfully reserved!";
+                statusMessage.className = "status-success";
+                document.getElementById('appointmentForm').reset();
+            } else {
+                throw new Error("Mismatched Apps Script target response.");
+            }
+        })
+        .catch(error => {
+            statusMessage.innerText = "An error occurred. Please verify configuration.";
+            statusMessage.className = "status-error";
+            console.error('Error!', error.message);
+        });
+    });
+</script>
+
+</body>
+</html>
